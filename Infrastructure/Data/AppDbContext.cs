@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using api.entities;
+using api.Domain.Entities;
 
 namespace api.data;
 

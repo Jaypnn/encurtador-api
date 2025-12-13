@@ -1,8 +1,8 @@
-namespace api.entities;
+namespace api.Domain.Entities;
 
 public class User(string email, string username, string passwordHash)
 {
-    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid UserId { get; set; } = Guid.NewGuid();
     public string Email { get; set; } = email;
     public string Username { get; set; } = username;
     public string PasswordHash { get; set; } = passwordHash;

@@ -22,39 +22,45 @@ namespace api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("api.entities.Link", b =>
+            modelBuilder.Entity("api.Domain.Entities.Link", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("LinkId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("FullLink")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(2048)
+                        .HasColumnType("nvarchar(2048)");
 
                     b.Property<string>("ShortLink")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
-                    b.HasKey("Id");
+                    b.HasKey("LinkId");
+
+                    b.HasIndex("ShortLink")
+                        .IsUnique();
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Links");
+                    b.ToTable("Links", (string)null);
                 });
 
-            modelBuilder.Entity("api.entities.User", b =>
+            modelBuilder.Entity("api.Domain.Entities.User", b =>
                 {
-                    b.Property<Guid>("Id")
+                    b.Property<Guid>("UserId")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(120)
+                        .HasColumnType("nvarchar(120)");
 
                     b.Property<string>("PasswordHash")
                         .IsRequired()
@@ -62,16 +68,23 @@ namespace api.Migrations
 
                     b.Property<string>("Username")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
 
-                    b.HasKey("Id");
+                    b.HasKey("UserId");
 
-                    b.ToTable("Users");
+                    b.HasIndex("Email")
+                        .IsUnique();
+
+                    b.HasIndex("Username")
+                        .IsUnique();
+
+                    b.ToTable("Users", (string)null);
                 });
 
-            modelBuilder.Entity("api.entities.Link", b =>
+            modelBuilder.Entity("api.Domain.Entities.Link", b =>
                 {
-                    b.HasOne("api.entities.User", "User")
+                    b.HasOne("api.Domain.Entities.User", "User")
                         .WithMany("Links")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -80,7 +93,7 @@ namespace api.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("api.entities.User", b =>
+            modelBuilder.Entity("api.Domain.Entities.User", b =>
                 {
                     b.Navigation("Links");
                 });

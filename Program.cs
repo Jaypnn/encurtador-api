@@ -1,9 +1,10 @@
 using Scalar.AspNetCore;
-using api.data;
+using api.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 using FluentValidation.AspNetCore;
 using FluentValidation;
 using api.Domain.Validators;
+using api.Domain.Security;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,6 +15,7 @@ builder.Services.AddDbContext<AppDbContext>(opt =>
 );
 builder.Services.AddFluentValidationAutoValidation();
 builder.Services.AddValidatorsFromAssemblyContaining<CreateUserRequestValidator>();
+builder.Services.AddScoped<IPasswordHasher, IdentityPasswordHasher>();
 
 var app = builder.Build();
 

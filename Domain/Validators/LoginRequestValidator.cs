@@ -9,7 +9,7 @@ public class LoginRequestValidator : AbstractValidator<LoginRequest>
 {
     public LoginRequestValidator()
     {
-        RuleFor(x => x.Indentifier)
+        RuleFor(x => x.Identifier)
             .NotEmpty().WithMessage("Identifier is required.")
             .MaximumLength(120).WithMessage("Identifier must not exceed 120 characters.")
             .Must(BeValidIdentifier).WithMessage("Identifier must be a valid email or username.");

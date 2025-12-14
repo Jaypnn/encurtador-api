@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using api.Domain.Entities;
 
-namespace api.data;
+namespace api.Infrastructure.Data;
 
 public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
